@@ -1,21 +1,36 @@
-import InMemoryEmpleadoRepository from "../repositories/InMemoryEmpleadoRepository.js";
+import MongoEmpleadoRepository from "../repositories/MongoEmpleadoRepository.js";
+import MongoDepartamentoRepository from "../repositories/MongoDepartamentoRepository.js";
+
 import CreateEmpleado from "../../application/usecases/CreateEmpleado.js";
 import GetAllEmpleados from "../../application/usecases/GetAllEmpleados.js";
+
+import CreateDepartamento from "../../application/usecases/CreateDepartamento.js";
+import GetAllDepartamentos from "../../application/usecases/GetAllDepartamentos.js";
+
 import EmpleadoController from "../controllers/EmpleadoController.js";
-import MongoEmpleadoRepository from "../repositories/MongoEmpleadoRepository.js";
+import DepartamentoController from "../controllers/DepartamentoController.js";
 
-// 1. Repositorio
-const repository = new MongoEmpleadoRepository();
+// Empleado
+const empleadoRepository = new MongoEmpleadoRepository();
+const createEmpleado = new CreateEmpleado(empleadoRepository);
+const getAllEmpleados = new GetAllEmpleados(empleadoRepository);
 
-// 2. Casos de uso
-const createEmpleado = new CreateEmpleado(repository);
-const getAllEmpleados = new GetAllEmpleados(repository);
-
-// 3. Controller
 const empleadoController = new EmpleadoController({
   createEmpleado,
-  getAllEmpleados,
+  getAllEmpleados
 });
 
-export { empleadoController };
+// Departamento
+const departamentoRepository = new MongoDepartamentoRepository();
+const createDepartamento = new CreateDepartamento(departamentoRepository);
+const getAllDepartamentos = new GetAllDepartamentos(departamentoRepository);
+
+const departamentoController = new DepartamentoController({
+  createDepartamento,
+  getAllDepartamentos
+});
+
+export { empleadoController, departamentoController };
+
+
 

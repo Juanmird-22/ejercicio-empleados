@@ -1,10 +1,14 @@
 import express from "express";
 import empleadoRoutes from "./infrastructure/routes/empleadoRoutes.js";
-import { empleadoController } from "./infrastructure/config/container.js";
+import departamentoRoutes from "./infrastructure/routes/departamentoRoutes.js";
+import { empleadoController, departamentoController } from "./infrastructure/config/container.js";
 
 const app = express();
+
 app.use(express.json());
 
 app.use("/api", empleadoRoutes(empleadoController));
+app.use("/api", departamentoRoutes(departamentoController));
 
 export default app;
+
