@@ -12,3 +12,12 @@ app.use("/api", departamentoRoutes(departamentoController));
 
 export default app;
 
+app.get('/', (req, res) => {
+  res.json({
+    mensaje: 'API de empleados funcionando correctamente',
+    rutas: {
+      empleados: '/api/empleados',
+      departamentos: '/api/departamentos'
+    }
+  });
+});
